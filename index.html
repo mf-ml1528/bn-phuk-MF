@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="th" id="htmlRoot">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>MF Hotel - Luxury Accommodation</title>
+    <meta name="theme-color" content="#D4AF37">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MF Hotel">
+    <link rel="icon" type="image/jpeg" href="https://i.ibb.co/VcV0zCj0/0645-AA2-F-782-A-42-B5-BDF5-CCD0-D9-CAD994.jpg">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/VcV0zCj0/0645-AA2-F-782-A-42-B5-BDF5-CCD0-D9-CAD994.jpg">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co/VcV0zCj0/0645-AA2-F-782-A-42-B5-BDF5-CCD0-D9-CAD994.jpg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gold: { 300: '#FFE58F', 400: '#F3D473', 500: '#D4AF37', 600: '#AA8C2C', 700: '#80681B' },
+                        obsidian: '#0A0C10',
+                        darkCard: '#121620',
+                        darkBorder: '#222838'
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        * { -webkit-tap-highlight-color: transparent; }
+        input, select, textarea { font-size: 16px !important; }
+        input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+            outline: 2px solid #D4AF37;
+            outline-offset: 2px;
+        }
+
+        /* Splash Screen */
+        #splashScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #EAE5D9;
+            overflow: hidden;
+            transition: opacity 0.55s ease, visibility 0.55s ease;
+        }
+        #splashScreen.splash-hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .splash-logo-img {
+            width: 100%;
+            height: 100dvh;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+        @media (min-width: 768px) {
+            .splash-logo-img {
+                width: auto;
+                max-width: 100vw;
+                height: 100vh;
+                object-fit: contain;
+            }
+        }
+
+        /* Full-App Photo Background */
+        .mf-bg {
+            background-color: #ECE5D7;
+            background-image:
+                linear-gradient(155deg, rgba(246, 242, 233, 0.72) 0%, rgba(236, 229, 215, 0.68) 55%, rgba(249, 246, 240, 0.76) 100%),
+                url("https://i.ibb.co/gZY1zY1c/IMG-3992.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        .dark .mf-bg {
+            background-color: #070A11;
+            background-image:
+                linear-gradient(160deg, rgba(5, 7, 11, 0.78) 0%, rgba(12, 17, 28, 0.74) 55%, rgba(7, 10, 17, 0.82) 100%),
+                url("https://i.ibb.co/gZY1zY1c/IMG-3992.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.56);
+            backdrop-filter: blur(22px) saturate(165%);
+            -webkit-backdrop-filter: blur(22px) saturate(165%);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.09), inset 0 1px 1px rgba(255, 255, 255, 0.92);
+        }
+        .dark .glass-panel {
+            background: rgba(16, 22, 34, 0.58);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.68);
+            backdrop-filter: blur(26px) saturate(170%);
+            -webkit-backdrop-filter: blur(26px) saturate(170%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+        }
+        .dark .glass-header {
+            background: rgba(9, 12, 19, 0.74);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .dock-glass {
+            background: rgba(255, 255, 255, 0.64);
+            backdrop-filter: blur(28px) saturate(185%);
+            -webkit-backdrop-filter: blur(28px) saturate(185%);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16), inset 0 1px 2px rgba(255, 255, 255, 0.95);
+        }
+        .dark .dock-glass {
+            background: rgba(34, 36, 42, 0.74);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.62), inset 0 1px 2px rgba(255, 255, 255, 0.18);
+        }
+        .dock-item-active {
+            background: rgba(255, 255, 255, 0.74);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+        .dark .dock-item-active {
+            background: rgba(255, 255, 255, 0.18);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.24), 0 4px 14px rgba(0, 0, 0, 0.28);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #A97B14 0%, #D4AF37 50%, #7C5D11 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .dark .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF3B0 0%, #D4AF37 55%, #AA8C2C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #F5DC87 0%, #D4AF37 55%, #9C7D20 100%);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.32);
+        }
+        .gold-gradient-bg:hover { filter: brightness(1.06); }
+
+        .status-light-available { background-color: #10B981; box-shadow: 0 0 10px #10B981; }
+        .status-light-occupied { background-color: #EF4444; box-shadow: 0 0 8px #EF4444; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 3px; }
+    </style>
+</head>
+<body class="mf-bg text-gray-900 dark:text-gray-100 min-h-screen font-sans antialiased transition-colors duration-300 pb-28">
+
+    <!-- Splash Screen (เฉพาะตอนเปิดแอป) -->
+    <div id="splashScreen" onclick="dismissSplash()" role="button" tabindex="0" aria-label="เข้าสู่ MF Hotel">
+        <img
+            id="splashLogoImg"
+            src="https://i.ibb.co/spgq9Jbc/0645-AA2-F-782-A-42-B5-BDF5-CCD0-D9-CAD994.jpg"
+            alt="MF Hotel Splash"
+            class="splash-logo-img"
+            decoding="sync"
+            loading="eager"
+            referrerpolicy="no-referrer"
+            onerror="dismissSplash()"
+        >
+    </div>
+
+    <!-- Pull-to-refresh indicator -->
+    <div id="ptrIndicator" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-1.5 rounded-full gold-gradient-bg text-obsidian text-xs font-bold shadow-xl hidden">
+        <i class="fa-solid fa-rotate-right fa-spin mr-1"></i> กำลังรีเฟรชข้อมูล...
+    </div>
+
+    <!-- 1. Split-Screen Login Page -->
+    <section id="loginScreen" class="relative z-10 min-h-screen grid grid-cols-1 lg:grid-cols-2">
+        <div class="relative min-h-[260px] lg:min-h-screen flex flex-col justify-end p-8 sm:p-12 overflow-hidden border-b lg:border-b-0 lg:border-r border-white/30">
+            <img
+                src="https://i.ibb.co/VcV0zCj0/0645-AA2-F-782-A-42-B5-BDF5-CCD0-D9-CAD994.jpg"
+                alt="MF Hotel Logo"
+                class="absolute inset-0 w-full h-full object-cover"
+                referrerpolicy="no-referrer"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10"></div>
+            <div class="relative z-10 max-w-md space-y-2">
+                <h1 class="text-4xl sm:text-5xl font-serif font-extrabold text-gold-300 drop-shadow-lg">MF Hotel</h1>
+                <p class="text-sm text-gray-100 font-light">ยินดีต้อนรับสู่โรงแรม MF Hotel</p>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-center p-6 sm:p-10 relative">
+            <button type="button" onclick="toggleTheme()" class="absolute top-5 right-5 w-10 h-10 rounded-full glass-panel text-gold-700 dark:text-gold-300 flex items-center justify-center transition hover:scale-105" title="สลับโหมดสว่าง / มืด">
+                <i class="theme-icon-el fa-solid fa-sun text-sm"></i>
+            </button>
+
+            <form id="loginForm" onsubmit="handleLogin(event)" class="w-full max-w-md glass-panel rounded-3xl p-7 sm:p-9 space-y-4">
+                <div>
+                    <h2 class="text-2xl font-serif font-bold text-gray-900 dark:text-white">เข้าสู่ระบบ</h2>
+                    <p class="text-xs text-gray-600 dark:text-gray-300 mt-1">MF Hotel</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-gray-800 dark:text-gray-200 mb-1">ชื่อ-นามสกุล *</label>
+                    <input type="text" id="loginName" required onblur="validateLoginField('name')" placeholder="เช่น สมชาย ใจดี" class="w-full px-4 py-3 rounded-2xl bg-white/75 dark:bg-obsidian/75 border border-white/70 dark:border-white/15 text-gray-900 dark:text-white placeholder:text-gray-400">
+                    <p id="errLoginName" class="text-[11px] text-rose-600 dark:text-rose-400 mt-1 hidden"></p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-gray-800 dark:text-gray-200 mb-1">เบอร์โทรศัพท์ *</label>
+                    <input type="tel" id="loginPhone" required onblur="validateLoginField('phone')" placeholder="020XXXXXXXX หรือ 08XXXXXXXX" class="w-full px-4 py-3 rounded-2xl bg-white/75 dark:bg-obsidian/75 border border-white/70 dark:border-white/15 text-gray-900 dark:text-white placeholder:text-gray-400">
+                    <p id="errLoginPhone" class="text-[11px] text-rose-600 dark:text-rose-400 mt-1 hidden"></p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-gray-800 dark:text-gray-200 mb-1">รหัสผ่าน (อย่างน้อย 4 ตัว) *</label>
+                    <input type="password" id="loginPass" required minlength="4" onblur="validateLoginField('pass')" placeholder="••••••••" class="w-full px-4 py-3 rounded-2xl bg-white/75 dark:bg-obsidian/75 border border-white/70 dark:border-white/15 text-gray-900 dark:text-white placeholder:text-gray-400">
+                    <p id="errLoginPass" class="text-[11px] text-rose-600 dark:text-rose-400 mt-1 hidden"></p>
+                </div>
+
+                <button type="submit" id="loginSubmitBtn" class="w-full py-3.5 rounded-2xl gold-gradient-bg text-obsidian font-extrabold text-sm flex items-center justify-center gap-2 active:scale-95 transition">
+                    <i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบ
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Main App Shell -->
+    <div id="appShell" class="relative z-10 hidden">
+        <header class="sticky top-0 z-40 w-full glass-header">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                    <img id="resortProfileImg" src="https://i.ibb.co/VcV0zCj0/0645-AA2-F-782-A-42-B5-BDF5-CCD0-D9-CAD994.jpg" onclick="changeHotelProfileImage()" onerror="this.src=LOGO_URL" class="w-10 h-10 rounded-full object-cover border-2 border-gold-500 cursor-pointer shrink-0 shadow-md" alt="MF Hotel Logo" referrerpolicy="no-referrer">
+                    <div class="truncate">
+                        <div class="font-serif font-bold text-base sm:text-lg gold-gradient-text truncate">MF Hotel</div>
+                        <div id="currentCustomerBadge" class="text-[11px] text-gray-700 dark:text-gray-300 truncate">-</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="manualRefresh()" class="w-9 h-9 rounded-full glass-panel text-gold-700 dark:text-gold-300 hover:scale-105 transition flex items-center justify-center" title="รีเฟรช">
+                        <i class="fa-solid fa-rotate-right text-xs"></i>
+                    </button>
+                    <button onclick="toggleTheme()" class="w-9 h-9 rounded-full glass-panel text-gold-700 dark:text-gold-300 hover:scale-105 transition flex items-center justify-center" title="สลับโหมดสว่าง / มืด">
+                        <i class="theme-icon-el fa-solid fa-sun text-xs"></i>
+                    </button>
+                    <button onclick="logoutCustomer()" class="px-3 py-1.5 rounded-full bg-rose-500/15 border border-rose-500/40 text-rose-700 dark:text-rose-300 text-xs font-semibold hover:bg-rose-500/25 transition">
+                        ออก
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-6xl mx-auto px-4 sm:px-6 py-7 space-y-6">
+            <section id="propertiesView" class="space-y-6">
+                <div class="border-b border-gold-500/25 pb-4">
+                    <h2 class="text-2xl sm:text-3xl font-serif font-bold text-gray-900 dark:text-white">บ้านพักทั้งหมด — MF Hotel</h2>
+                </div>
+                <div id="propertyContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </section>
+
+            <section id="roomsView" class="hidden space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-gold-500/25 pb-4">
+                    <div class="flex items-center gap-3">
+                        <button onclick="backToProperties()" class="px-4 py-2 rounded-2xl glass-panel text-gold-700 dark:text-gold-300 text-xs font-bold hover:scale-105 transition">
+                            <i class="fa-solid fa-arrow-left mr-1"></i> กลับ
+                        </button>
+                        <div>
+                            <h2 id="activePropertyTitle" class="text-xl sm:text-2xl font-serif font-bold text-gray-900 dark:text-white"></h2>
+                            <p id="activePropertyLocation" class="text-xs text-gray-600 dark:text-gray-300"></p>
+                        </div>
+                    </div>
+                    <input type="text" id="roomSearchInput" oninput="renderRooms()" placeholder="ค้นหาเลขห้อง..." class="w-full sm:w-48 px-3.5 py-2 rounded-2xl glass-panel text-xs text-gray-900 dark:text-white placeholder:text-gray-500">
+                </div>
+                <div id="roomContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </section>
+
+            <section id="accountView" class="hidden space-y-6">
+                <div class="glass-panel rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <h2 id="accountCustomerName" class="text-2xl font-serif font-bold text-gray-900 dark:text-white">-</h2>
+                        <p id="accountCustomerPhone" class="text-xs text-gray-600 dark:text-gray-300">-</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-center">
+                        <div class="px-4 py-3 rounded-2xl bg-white/55 dark:bg-obsidian/60 border border-white/60 dark:border-white/10">
+                            <div id="statActiveBookings" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+                            <div class="text-[11px] text-gray-600 dark:text-gray-300">กำลังเข้าพัก</div>
+                        </div>
+                        <div class="px-4 py-3 rounded-2xl bg-white/55 dark:bg-obsidian/60 border border-white/60 dark:border-white/10">
+                            <div id="statHistoryBookings" class="text-xl font-extrabold gold-gradient-text">0</div>
+                            <div class="text-[11px] text-gray-600 dark:text-gray-300">ประวัติทั้งหมด</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 class="text-lg font-serif font-bold text-gray-900 dark:text-white">การจองของฉัน</h3>
+                    <div id="activeBookingsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 class="text-lg font-serif font-bold text-gray-900 dark:text-white">ประวัติการเข้าพัก</h3>
+                    <div id="historyBookingsContainer" class="space-y-3"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Glass Pill Dock -->
+        <nav class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 dock-glass rounded-full p-1.5 flex items-center gap-1.5">
+            <button type="button" onclick="switchTab('home')" id="dockHomeBtn" class="dock-item-active flex items-center gap-2 px-5 py-2.5 rounded-full text-gray-900 dark:text-white text-xs font-bold active:scale-95 transition">
+                <i class="fa-solid fa-house text-sm"></i>
+                <span>หน้าหลัก</span>
+            </button>
+            <button type="button" onclick="switchTab('account')" id="dockAccountBtn" class="flex items-center gap-2 px-5 py-2.5 rounded-full text-gray-700 dark:text-gray-300 text-xs font-bold active:scale-95 transition relative">
+                <i class="fa-regular fa-user text-sm"></i>
+                <span>บัญชีลูกค้า</span>
+                <span id="activeBookingBadge" class="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] leading-none">0</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/65 backdrop-blur-md overflow-y-auto">
+        <div class="glass-panel w-full max-w-lg rounded-3xl overflow-hidden my-auto text-xs">
+            <div class="p-4 gold-gradient-bg text-obsidian flex justify-between items-center">
+                <div>
+                    <h3 class="font-serif font-extrabold text-base">จองห้องพัก — MF Hotel</h3>
+                    <p id="bookingRoomTitle" class="font-bold text-obsidian/80"></p>
+                </div>
+                <button onclick="closeModal('bookingModal')" class="w-8 h-8 rounded-full bg-black/15 text-obsidian font-bold"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="processBooking(event)" class="p-5 space-y-3">
+                <div class="grid grid-cols-2 gap-2 p-1 bg-white/55 dark:bg-obsidian/70 rounded-2xl border border-gold-500/20">
+                    <button type="button" id="btnTypeShort" onclick="setStayType('2hours')" class="py-2 rounded-xl font-bold bg-emerald-500 text-white">ชั่วคราว (2 ชม.)</button>
+                    <button type="button" id="btnTypeOvernight" onclick="setStayType('overnight')" class="py-2 rounded-xl font-bold text-gray-800 dark:text-gray-200">ค้างคืน</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="custName" required placeholder="ชื่อผู้จอง" class="px-3 py-2.5 rounded-xl bg-white/80 dark:bg-obsidian/80 border border-white/70 dark:border-white/15 text-gray-900 dark:text-white">
+                    <input type="tel" id="custPhone" required placeholder="เบอร์โทร" class="px-3 py-2.5 rounded-xl bg-white/80 dark:bg-obsidian/80 border border-white/70 dark:border-white/15 text-gray-900 dark:text-white">
+                </div>
+                <div id="shortStaySection" class="grid grid-cols-2 gap-2 p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+                    <input type="date" id="shortStayDate" onchange="calculatePrice()" class="px-3 py-2 rounded-xl bg-white/85 dark:bg-obsidian/85 border border-white/70 dark:border-white/15 text-gray-900 dark:text-white">
+                    <input type="time" id="shortCheckInTime" onchange="calculatePrice()" class="px-3 py-2 rounded-xl bg-white/85 dark:bg-obsidian/85 border border-white/70 dark:border-white/15 text-gray-900 dark:text-white">
+                </div>
+                <div id="overnightSection" class="hidden grid grid-cols-2 gap-2 p-3 rounded-2xl bg-gold-500/10 border border-gold-500/30">
+                    <input type="date" id="checkInDate" onchange="calculatePrice()" class="px-3 py-2 rounded-xl bg-white/85 dark:bg-obsidian/85 border border-white/70 dark:border-white/15 text-gray-900 dark:text-white">
+                    <input type="date" id="checkOutDate" onchange="calculatePrice()" class="px-3 py-2 rounded-xl bg-white/85 dark:bg-obsidian/85 border border-white/70 dark:border-white/15 text-gray-900 dark:text-white">
+                </div>
+                <div class="p-3 rounded-2xl bg-white/60 dark:bg-obsidian/75 border border-gold-500/20 flex justify-between items-center">
+                    <span id="summaryDurationText" class="text-gray-800 dark:text-gray-200 font-medium">2 ชั่วโมง</span>
+                    <span id="totalPriceText" class="text-lg font-extrabold gold-gradient-text">150,000 ₭</span>
+                </div>
+                <div class="p-3 rounded-2xl bg-white/60 dark:bg-obsidian/75 border border-gold-500/20 space-y-2">
+                    <label class="block text-gold-700 dark:text-gold-400 font-semibold">แนบรูปสลิปโอนเงิน *</label>
+                    <input type="file" id="slipInput" accept="image/*" required onchange="previewSlip(event)" class="w-full text-gray-700 dark:text-gray-300">
+                    <img id="slipPreviewImg" class="hidden w-24 h-24 object-cover rounded-xl border border-gold-500/40" alt="Slip">
+                </div>
+                <button type="submit" id="bookingSubmitBtn" class="w-full py-3.5 rounded-2xl gold-gradient-bg text-obsidian font-extrabold flex items-center justify-center gap-2 active:scale-95 transition">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> ยืนยันจอง & ส่งเข้า WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-24 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-2xl shadow-2xl gold-gradient-bg text-obsidian text-xs font-bold">
+        <span id="toastMsg"></span>
+    </div>
+
+    <script>
+        const SPLASH_LOGO_URL = "https://i.ibb.co/spgq9Jbc/0645-AA2-F-782-A-42-B5-BDF5-CCD0-D9-CAD994.jpg";
+        const LOGO_URL = "https://i.ibb.co/VcV0zCj0/0645-AA2-F-782-A-42-B5-BDF5-CCD0-D9-CAD994.jpg";
+        const WHATSAPP_NUMBER = "8562092424648";
+        const UNLOCK_PIN = "010126";
+        const MIN_ROOMS_PER_PROPERTY = 10;
+        const PRICE_2HR_KIP = 150000;
+        const PRICE_NIGHT_KIP = 320000;
+        const STORAGE_KEYS = {
+            customer: "mf_hotel_customer_v13",
+            properties: "mf_hotel_properties_v13",
+            bookings: "mf_hotel_bookings_v13",
+            theme: "mf_hotel_theme_v13",
+            avatar: "mf_hotel_avatar_v13"
+        };
+
+        let properties = [];
+        let bookings = [];
+        let activePropertyId = null;
+        let selectedRoom = null;
+        let stayType = "2hours";
+        let compressedSlipData = "";
+        let slipFileObj = null;
+        let secretClickMap = {};
+        let toastTimer = null;
+        let splashTimer = null;
+
+        function dismissSplash() {
+            clearTimeout(splashTimer);
+            const el = document.getElementById("splashScreen");
+            if (el) el.classList.add("splash-hide");
+        }
+
+        function createRooms(prefix, count = MIN_ROOMS_PER_PROPERTY) {
+            const total = Math.max(MIN_ROOMS_PER_PROPERTY, Number(count) || MIN_ROOMS_PER_PROPERTY);
+            return Array.from({ length: total }, (_, idx) => {
+                const n = idx + 1;
+                const isTwin = n % 2 === 0;
+                return {
+                    id: `${prefix}-A${n}`,
+                    title: isTwin ? `ห้องเตียงคู่ ${prefix}-A${n}` : `ห้องเตียงเดี่ยว ${prefix}-A${n}`,
+                    price2Hr: PRICE_2HR_KIP,
+                    priceNight: PRICE_NIGHT_KIP,
+                    isAvailable: true,
+                    expiresAt: null,
+                    image: isTwin
+                        ? "https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=800&q=80"
+                        : "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=80",
+                    amenities: isTwin
+                        ? ["น้ำดื่ม", "เตียงคู่", "Free Wi-Fi", "แอร์", "ตู้เย็น"]
+                        : ["น้ำดื่ม", "เตียงเดี่ยว", "Free Wi-Fi", "แอร์"]
+                };
+            });
+        }
+
+        function createDefaultProperties() {
+            return [
+                {
+                    id: "prop-mf-1",
+                    name: "MF Villa — โซนริมสวน",
+                    location: "เวียงจันทน์ • ใกล้วงเวียนหลัก",
+                    image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80",
+                    description: "บ้านพักบรรยากาศกระจกใสหรูหรา มีที่จอดรถส่วนตัว",
+                    rooms: createRooms("A", 10)
+                },
+                {
+                    id: "prop-mf-2",
+                    name: "MF Residence — โซนใจกลางเมือง",
+                    location: "เวียงจันทน์ • เดินทางสะดวก 24 ชม.",
+                    image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80",
+                    description: "รองรับทั้งพักชั่วคราว 2 ชั่วโมง และค้างคืน",
+                    rooms: createRooms("B", 10)
+                }
+            ];
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEYS.properties, JSON.stringify(properties));
+            localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(bookings));
+        }
+
+        function loadState() {
+            try {
+                const rawProps = localStorage.getItem(STORAGE_KEYS.properties);
+                properties = rawProps ? JSON.parse(rawProps) : createDefaultProperties();
+                if (!Array.isArray(properties) || properties.length === 0) properties = createDefaultProperties();
+                properties.forEach((p, idx) => {
+                    if (!Array.isArray(p.rooms) || p.rooms.length < MIN_ROOMS_PER_PROPERTY) {
+                        const prefix = String.fromCharCode(65 + (idx % 26));
+                        const existing = Array.isArray(p.rooms) ? p.rooms : [];
+                        p.rooms = existing.concat(createRooms(prefix, MIN_ROOMS_PER_PROPERTY).slice(existing.length));
+                    }
+                    p.rooms.forEach(r => {
+                        r.price2Hr = PRICE_2HR_KIP;
+                        r.priceNight = PRICE_NIGHT_KIP;
+                    });
+                });
+            } catch {
+                properties = createDefaultProperties();
+            }
+
+            try {
+                const rawBookings = localStorage.getItem(STORAGE_KEYS.bookings);
+                bookings = rawBookings ? JSON.parse(rawBookings) : [];
+                if (!Array.isArray(bookings)) bookings = [];
+            } catch {
+                bookings = [];
+            }
+        }
+
+        function applyTheme(mode) {
+            const isDark = mode === "dark";
+            document.getElementById("htmlRoot").classList.toggle("dark", isDark);
+            localStorage.setItem(STORAGE_KEYS.theme, isDark ? "dark" : "light");
+            document.querySelectorAll(".theme-icon-el").forEach(el => {
+                el.className = isDark ? "theme-icon-el fa-solid fa-moon text-sm" : "theme-icon-el fa-solid fa-sun text-sm";
+            });
+        }
+
+        function toggleTheme() {
+            applyTheme(document.getElementById("htmlRoot").classList.contains("dark") ? "light" : "dark");
+        }
+
+        function validateLoginField(field) {
+            const name = document.getElementById("loginName").value.trim();
+            const phone = document.getElementById("loginPhone").value.trim();
+            const pass = document.getElementById("loginPass").value;
+            const errName = document.getElementById("errLoginName");
+            const errPhone = document.getElementById("errLoginPhone");
+            const errPass = document.getElementById("errLoginPass");
+
+            if (field === "name") {
+                errName.textContent = name.length < 2 ? "กรุณากรอกชื่ออย่างน้อย 2 ตัวอักษร" : "";
+                errName.classList.toggle("hidden", name.length >= 2);
+            }
+            if (field === "phone") {
+                const valid = /^[0-9+\-\s]{7,15}$/.test(phone);
+                errPhone.textContent = valid ? "" : "รูปแบบเบอร์โทรไม่ถูกต้อง";
+                errPhone.classList.toggle("hidden", valid);
+            }
+            if (field === "pass") {
+                errPass.textContent = pass.length < 4 ? "รหัสผ่านต้องมีอย่างน้อย 4 ตัว" : "";
+                errPass.classList.toggle("hidden", pass.length >= 4);
+            }
+            return name.length >= 2 && /^[0-9+\-\s]{7,15}$/.test(phone) && pass.length >= 4;
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            if (!["name", "phone", "pass"].every(validateLoginField)) return;
+            const customer = {
+                name: document.getElementById("loginName").value.trim(),
+                phone: document.getElementById("loginPhone").value.trim(),
+                pass: document.getElementById("loginPass").value
+            };
+            localStorage.setItem(STORAGE_KEYS.customer, JSON.stringify(customer));
+            enterApp(customer);
+        }
+
+        function enterApp(customer) {
+            document.getElementById("loginScreen").classList.add("hidden");
+            document.getElementById("appShell").classList.remove("hidden");
+            document.getElementById("currentCustomerBadge").textContent = `${customer.name} • ${customer.phone}`;
+            document.getElementById("accountCustomerName").textContent = customer.name;
+            document.getElementById("accountCustomerPhone").textContent = customer.phone;
+            document.getElementById("custName").value = customer.name;
+            document.getElementById("custPhone").value = customer.phone;
+            updateAccountBadge();
+            switchTab("home");
+        }
+
+        function logoutCustomer() {
+            localStorage.removeItem(STORAGE_KEYS.customer);
+            document.getElementById("appShell").classList.add("hidden");
+            document.getElementById("loginScreen").classList.remove("hidden");
+        }
+
+        function switchTab(tab) {
+            const isAccount = tab === "account";
+            document.getElementById("accountView").classList.toggle("hidden", !isAccount);
+            document.getElementById("propertiesView").classList.toggle("hidden", isAccount || Boolean(activePropertyId));
+            document.getElementById("roomsView").classList.toggle("hidden", isAccount || !activePropertyId);
+
+            document.getElementById("dockHomeBtn").className = !isAccount
+                ? "dock-item-active flex items-center gap-2 px-5 py-2.5 rounded-full text-gray-900 dark:text-white text-xs font-bold active:scale-95 transition"
+                : "flex items-center gap-2 px-5 py-2.5 rounded-full text-gray-700 dark:text-gray-300 text-xs font-bold active:scale-95 transition";
+            document.getElementById("dockAccountBtn").className = isAccount
+                ? "dock-item-active flex items-center gap-2 px-5 py-2.5 rounded-full text-gray-900 dark:text-white text-xs font-bold active:scale-95 transition relative"
+                : "flex items-center gap-2 px-5 py-2.5 rounded-full text-gray-700 dark:text-gray-300 text-xs font-bold active:scale-95 transition relative";
+
+            if (isAccount) renderAccountView();
+            else if (activePropertyId) renderRooms();
+            else renderProperties();
+        }
+
+        function updateAccountBadge() {
+            document.getElementById("activeBookingBadge").textContent = String(bookings.filter(b => b.status === "active").length);
+        }
+
+        function renderProperties() {
+            document.getElementById("propertyContainer").innerHTML = properties.map(prop => {
+                const availCount = prop.rooms.filter(r => r.isAvailable).length;
+                return `
+                    <div class="glass-panel rounded-3xl overflow-hidden flex flex-col transition duration-300 hover:-translate-y-1">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="${prop.image}" alt="${prop.name}" class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/80 dark:bg-obsidian/80 backdrop-blur-md text-emerald-700 dark:text-emerald-400 border border-emerald-500/40 text-[11px] font-bold">
+                                ว่าง ${availCount}/${prop.rooms.length}
+                            </span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <h3 class="text-lg font-serif font-bold text-gray-900 dark:text-white">${prop.name}</h3>
+                                <p class="text-xs text-gold-700 dark:text-gold-400 mt-0.5 font-medium"><i class="fa-solid fa-location-dot mr-1"></i>${prop.location}</p>
+                                <p class="text-xs text-gray-700 dark:text-gray-300 mt-2">${prop.description || ""}</p>
+                            </div>
+                            <button onclick="openPropertyRooms('${prop.id}')" class="w-full py-3 rounded-2xl gold-gradient-bg text-obsidian font-extrabold text-xs active:scale-95 transition">
+                                เลือกห้องพัก
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function openPropertyRooms(propId) {
+            activePropertyId = propId;
+            const prop = properties.find(p => p.id === propId);
+            if (!prop) return;
+            document.getElementById("activePropertyTitle").textContent = prop.name;
+            document.getElementById("activePropertyLocation").textContent = prop.location;
+            document.getElementById("roomSearchInput").value = "";
+            switchTab("home");
+        }
+
+        function backToProperties() {
+            activePropertyId = null;
+            switchTab("home");
+        }
+
+        function renderRooms() {
+            const prop = properties.find(p => p.id === activePropertyId);
+            if (!prop) return;
+            const q = (document.getElementById("roomSearchInput").value || "").trim().toLowerCase();
+            const availableRooms = prop.rooms.filter(r => r.isAvailable && (!q || r.title.toLowerCase().includes(q) || r.id.toLowerCase().includes(q)));
+            const container = document.getElementById("roomContainer");
+
+            if (availableRooms.length === 0) {
+                container.innerHTML = `<div class="col-span-full glass-panel rounded-3xl p-8 text-center text-xs text-gray-600 dark:text-gray-300">ไม่มีห้องว่างในหน้านี้</div>`;
+                return;
+            }
+
+            container.innerHTML = availableRooms.map(room => `
+                <div class="glass-panel rounded-3xl overflow-hidden flex flex-col transition duration-300 hover:-translate-y-1">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="${room.image}" alt="${room.title}" class="w-full h-full object-cover">
+                        <div class="absolute top-3 right-3 px-3 py-1 rounded-full border bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/40 flex items-center gap-2 text-[11px] font-bold bg-white/80 dark:bg-obsidian/80 backdrop-blur-md">
+                            <span class="w-2.5 h-2.5 rounded-full status-light-available"></span>
+                            ว่าง
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h4 class="font-serif font-bold text-base text-gray-900 dark:text-white">${room.title}</h4>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                ${(room.amenities || []).map(a => `<span class="px-2.5 py-1 rounded-lg bg-white/65 dark:bg-obsidian/70 border border-white/70 dark:border-white/10 text-[11px] text-gray-800 dark:text-gray-200">${a}</span>`).join("")}
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 p-3 rounded-2xl bg-white/55 dark:bg-obsidian/65 border border-gold-500/20 text-xs">
+                            <div>
+                                <span class="text-[10px] text-gray-600 dark:text-gray-400 block">2 ชม.</span>
+                                <span class="font-extrabold text-emerald-700 dark:text-emerald-400">${Number(room.price2Hr).toLocaleString()} ₭</span>
+                            </div>
+                            <div class="border-l border-gray-400/30 pl-2">
+                                <span class="text-[10px] text-gray-600 dark:text-gray-400 block">ค้างคืน</span>
+                                <span class="font-extrabold text-gold-700 dark:text-gold-400">${Number(room.priceNight).toLocaleString()} ₭</span>
+                            </div>
+                        </div>
+                        <button onclick="openBookingModal('${room.id}')" class="w-full py-3 rounded-2xl gold-gradient-bg text-obsidian font-extrabold text-xs active:scale-95 transition">
+                            จองห้องพักนี้
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderAccountView() {
+            const activeList = bookings.filter(b => b.status === "active");
+            const historyList = bookings.filter(b => b.status !== "active");
+            document.getElementById("statActiveBookings").textContent = String(activeList.length);
+            document.getElementById("statHistoryBookings").textContent = String(bookings.length);
+
+            const activeEl = document.getElementById("activeBookingsContainer");
+            activeEl.innerHTML = activeList.length === 0
+                ? `<div class="col-span-full glass-panel rounded-3xl p-6 text-center text-xs text-gray-600 dark:text-gray-300">ยังไม่มีห้องที่กำลังเข้าพัก</div>`
+                : activeList.map(b => `
+                    <div class="glass-panel rounded-3xl p-5 space-y-4">
+                        <div class="flex justify-between items-start gap-2">
+                            <div>
+                                <span class="text-[11px] font-bold text-gold-700 dark:text-gold-400">${b.propertyName}</span>
+                                <h4 class="text-lg font-serif font-bold text-gray-900 dark:text-white">${b.roomTitle}</h4>
+                                <p class="text-xs text-gray-600 dark:text-gray-300">${b.detail} • ${Number(b.total).toLocaleString()} ₭</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 text-[11px] font-bold flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full status-light-occupied"></span> กำลังพัก
+                            </span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/60 dark:bg-obsidian/70 border border-gold-500/20 flex justify-between items-center text-xs">
+                            <span class="text-gray-700 dark:text-gray-300 font-medium">เวลานับถอยหลัง</span>
+                            <span id="acc-timer-${b.id}" class="font-mono font-extrabold text-rose-600 dark:text-rose-400 text-sm">--:--:--</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${(b.amenities || ["น้ำดื่ม", "Free Wi-Fi"]).map(a => {
+                                const isWater = a.includes("น้ำดื่ม");
+                                return `<span onclick="${isWater ? `handleSecretWaterUnlock('${b.id}')` : ""}" class="px-2.5 py-1 rounded-lg bg-white/65 dark:bg-obsidian/75 border border-white/70 dark:border-white/10 text-[11px] text-gray-800 dark:text-gray-200 ${isWater ? "cursor-pointer select-none" : ""}">${a}</span>`;
+                            }).join("")}
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="copyBookingSummary('${b.id}')" class="flex-1 py-2.5 rounded-xl glass-panel text-gray-900 dark:text-white text-xs font-bold">คัดลอกรายละเอียด</button>
+                        </div>
+                    </div>
+                `).join("");
+
+            const histEl = document.getElementById("historyBookingsContainer");
+            histEl.innerHTML = historyList.length === 0
+                ? `<div class="glass-panel rounded-2xl p-4 text-xs text-gray-600 dark:text-gray-300">ยังไม่มีประวัติการเข้าพัก</div>`
+                : historyList.map(h => `
+                    <div class="glass-panel rounded-2xl p-4 flex flex-wrap justify-between items-center gap-2 text-xs">
+                        <div>
+                            <span class="font-bold text-gray-900 dark:text-white">${h.roomTitle}</span>
+                            <span class="text-gray-500 dark:text-gray-400"> • ${h.propertyName}</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="font-bold text-gold-700 dark:text-gold-400">${Number(h.total).toLocaleString()} ₭</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-semibold">${h.statusText || "เสร็จสิ้น"}</span>
+                        </div>
+                    </div>
+                `).join("");
+
+            tickCountdowns();
+        }
+
+        function handleSecretWaterUnlock(bookingId) {
+            const entry = secretClickMap[bookingId] || { count: 0, timer: null };
+            entry.count += 1;
+            clearTimeout(entry.timer);
+            entry.timer = setTimeout(() => { entry.count = 0; }, 2500);
+            secretClickMap[bookingId] = entry;
+
+            if (entry.count >= 10) {
+                entry.count = 0;
+                const pin = prompt("กรอกรหัสผ่าน:");
+                if (pin === UNLOCK_PIN) releaseBookingToAvailable(bookingId, "ยกเลิกการจองแล้ว");
+                else if (pin !== null) showToast("รหัสผ่านไม่ถูกต้อง");
+            }
+        }
+
+        function releaseBookingToAvailable(bookingId, statusText) {
+            const booking = bookings.find(b => b.id === bookingId);
+            if (!booking) return;
+            booking.status = "released";
+            booking.statusText = statusText;
+            const prop = properties.find(p => p.id === booking.propertyId);
+            const room = prop?.rooms.find(r => r.id === booking.roomId);
+            if (room) { room.isAvailable = true; room.expiresAt = null; }
+            saveState();
+            updateAccountBadge();
+            renderAccountView();
+            showToast(`${booking.roomTitle} ${statusText}`);
+        }
+
+        function copyBookingSummary(bookingId) {
+            const b = bookings.find(x => x.id === bookingId);
+            if (!b) return;
+            navigator.clipboard?.writeText(`MF Hotel | ${b.propertyName} | ${b.roomTitle} | ${b.detail} | ${Number(b.total).toLocaleString()} ₭`);
+            showToast("คัดลอกแล้ว");
+        }
+
+        function openBookingModal(roomId) {
+            const prop = properties.find(p => p.id === activePropertyId);
+            selectedRoom = prop?.rooms.find(r => r.id === roomId);
+            if (!selectedRoom || !selectedRoom.isAvailable) return;
+            document.getElementById("bookingRoomTitle").textContent = `${prop.name} — ${selectedRoom.title}`;
+            document.getElementById("slipInput").value = "";
+            document.getElementById("slipPreviewImg").classList.add("hidden");
+            compressedSlipData = "";
+            slipFileObj = null;
+            setStayType("2hours");
+            openModal("bookingModal");
+        }
+
+        function setStayType(type) {
+            stayType = type;
+            document.getElementById("shortStaySection").classList.toggle("hidden", type !== "2hours");
+            document.getElementById("overnightSection").classList.toggle("hidden", type === "2hours");
+            document.getElementById("btnTypeShort").className = type === "2hours" ? "py-2 rounded-xl font-bold bg-emerald-500 text-white" : "py-2 rounded-xl font-bold text-gray-800 dark:text-gray-200";
+            document.getElementById("btnTypeOvernight").className = type === "overnight" ? "py-2 rounded-xl font-bold bg-gold-500 text-obsidian" : "py-2 rounded-xl font-bold text-gray-800 dark:text-gray-200";
+            calculatePrice();
+        }
+
+        function parseLocalDate(ymd) {
+            const [y, m, d] = ymd.split("-").map(Number);
+            return new Date(y, m - 1, d);
+        }
+
+        function calculatePrice() {
+            const rate2Hr = selectedRoom ? Number(selectedRoom.price2Hr) : PRICE_2HR_KIP;
+            const rateNight = selectedRoom ? Number(selectedRoom.priceNight) : PRICE_NIGHT_KIP;
+            if (stayType === "2hours") {
+                const t = document.getElementById("shortCheckInTime").value || "00:00";
+                const [h, m] = t.split(":").map(Number);
+                const outH = (h + 2) % 24;
+                document.getElementById("summaryDurationText").textContent = `2 ชม. (${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")} - ${String(outH).padStart(2, "0")}:${String(m).padStart(2, "0")})`;
+                document.getElementById("totalPriceText").textContent = `${rate2Hr.toLocaleString()} ₭`;
+            } else {
+                const inVal = document.getElementById("checkInDate").value;
+                const outVal = document.getElementById("checkOutDate").value;
+                let nights = 1;
+                if (inVal && outVal) nights = Math.max(1, Math.round((parseLocalDate(outVal) - parseLocalDate(inVal)) / 86400000));
+                document.getElementById("summaryDurationText").textContent = `${nights} คืน (${inVal} → ${outVal})`;
+                document.getElementById("totalPriceText").textContent = `${(nights * rateNight).toLocaleString()} ₭`;
+            }
+        }
+
+        function previewSlip(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement("canvas");
+                    const maxW = 900;
+                    const scale = Math.min(1, maxW / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+                    compressedSlipData = canvas.toDataURL("image/jpeg", 0.82);
+                    canvas.toBlob(blob => {
+                        if (blob) slipFileObj = new File([blob], "slip-mf-hotel.jpg", { type: "image/jpeg" });
+                    }, "image/jpeg", 0.82);
+                    const preview = document.getElementById("slipPreviewImg");
+                    preview.src = compressedSlipData;
+                    preview.classList.remove("hidden");
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function processBooking(e) {
+            e.preventDefault();
+            if (!selectedRoom || !compressedSlipData) return showToast("กรุณาแนบสลิปก่อนยืนยัน");
+            const submitBtn = document.getElementById("bookingSubmitBtn");
+            submitBtn.disabled = true;
+
+            try {
+                const prop = properties.find(p => p.id === activePropertyId);
+                const name = document.getElementById("custName").value.trim();
+                const phone = document.getElementById("custPhone").value.trim();
+                selectedRoom.isAvailable = false;
+
+                let total = 0, detail = "", expiresAt = Date.now() + 2 * 3600 * 1000;
+                if (stayType === "2hours") {
+                    total = PRICE_2HR_KIP;
+                    detail = `ชั่วคราว 2 ชม. (${document.getElementById("shortCheckInTime").value})`;
+                } else {
+                    const inVal = document.getElementById("checkInDate").value;
+                    const outVal = document.getElementById("checkOutDate").value;
+                    const nights = Math.max(1, Math.round((parseLocalDate(outVal) - parseLocalDate(inVal)) / 86400000));
+                    total = nights * PRICE_NIGHT_KIP;
+                    const exp = parseLocalDate(outVal);
+                    exp.setHours(12, 0, 0, 0);
+                    expiresAt = exp.getTime();
+                    detail = `ค้างคืน ${nights} คืน (${inVal} ถึง ${outVal})`;
+                }
+                selectedRoom.expiresAt = expiresAt;
+
+                const summaryText = [
+                    "*[จองห้องพัก - MF Hotel]*",
+                    `บ้านพัก: ${prop?.name || "-"}`,
+                    `ห้อง: ${selectedRoom.title}`,
+                    `ผู้จอง: ${name} (${phone})`,
+                    `ประเภท: ${detail}`,
+                    `ยอดรวม: ${total.toLocaleString()} ₭`
+                ].join("\n");
+
+                bookings.unshift({
+                    id: `BK-${Date.now()}`,
+                    propertyId: prop.id,
+                    propertyName: prop.name,
+                    roomId: selectedRoom.id,
+                    roomTitle: selectedRoom.title,
+                    amenities: selectedRoom.amenities || ["น้ำดื่ม", "Free Wi-Fi"],
+                    detail, total, expiresAt,
+                    status: "active", statusText: "กำลังเข้าพัก"
+                });
+
+                saveState();
+                updateAccountBadge();
+                closeModal("bookingModal");
+                switchTab("account");
+
+                if (slipFileObj && navigator.canShare && navigator.canShare({ files: [slipFileObj] })) {
+                    try {
+                        await navigator.share({ text: summaryText, files: [slipFileObj] });
+                        showToast("ส่งข้อมูลและรูปสลิปเรียบร้อยแล้ว");
+                        return;
+                    } catch (err) {
+                        if (err && err.name === "AbortError") {
+                            showToast("บันทึกการจองแล้ว (ยกเลิกการแชร์)");
+                            return;
+                        }
+                    }
+                }
+
+                navigator.clipboard?.writeText(summaryText).catch(() => {});
+                showToast("บันทึกการจองและคัดลอกข้อมูลแล้ว (แนบรูปสลิปในแชทได้เลย)");
+            } finally {
+                submitBtn.disabled = false;
+            }
+        }
+
+        function tickCountdowns() {
+            const now = Date.now();
+            let changed = false;
+            bookings.forEach(b => {
+                if (b.status === "active") {
+                    const diff = b.expiresAt - now;
+                    if (diff <= 0) { releaseBookingToAvailable(b.id, "ครบกำหนดเวลา"); changed = true; }
+                    else {
+                        const el = document.getElementById(`acc-timer-${b.id}`);
+                        if (el) {
+                            const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+                            const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+                            const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+                            el.textContent = `${h}:${m}:${s}`;
+                        }
+                    }
+                }
+            });
+            if (changed) {
+                if (!document.getElementById("accountView").classList.contains("hidden")) renderAccountView();
+                if (!document.getElementById("roomsView").classList.contains("hidden")) renderRooms();
+            }
+        }
+
+        function manualRefresh() {
+            const ptr = document.getElementById("ptrIndicator");
+            ptr.classList.remove("hidden");
+            tickCountdowns();
+            if (!document.getElementById("accountView").classList.contains("hidden")) renderAccountView();
+            else if (activePropertyId) renderRooms();
+            else renderProperties();
+            setTimeout(() => ptr.classList.add("hidden"), 400);
+        }
+
+        function changeHotelProfileImage() {
+            const url = prompt("กรอก URL รูปโปรไฟล์ MF Hotel:", document.getElementById("resortProfileImg").src);
+            if (url && url.trim()) {
+                document.getElementById("resortProfileImg").src = url.trim();
+                localStorage.setItem(STORAGE_KEYS.avatar, url.trim());
+                showToast("อัปเดตรูปโปรไฟล์แล้ว");
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMsg").textContent = msg;
+            toast.classList.remove("hidden");
+            toast.classList.add("flex");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => { toast.classList.add("hidden"); toast.classList.remove("flex"); }, 3400);
+        }
+
+        function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+        function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+        function armSplashDismiss() {
+            clearTimeout(splashTimer);
+            splashTimer = setTimeout(dismissSplash, 1700);
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            const splashImg = document.getElementById("splashLogoImg");
+            if (splashImg) splashImg.src = SPLASH_LOGO_URL;
+            if (splashImg && splashImg.complete) {
+                armSplashDismiss();
+            } else if (splashImg) {
+                splashImg.addEventListener("load", armSplashDismiss, { once: true });
+                splashImg.addEventListener("error", armSplashDismiss, { once: true });
+                splashTimer = setTimeout(dismissSplash, 3200);
+            } else {
+                armSplashDismiss();
+            }
+
+            loadState();
+            applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || "light");
+            const savedAvatar = localStorage.getItem(STORAGE_KEYS.avatar);
+            document.getElementById("resortProfileImg").src = savedAvatar || LOGO_URL;
+
+            const today = new Date();
+            const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+            const fmt = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+            document.getElementById("shortStayDate").value = fmt(today);
+            document.getElementById("checkInDate").value = fmt(today);
+            document.getElementById("checkOutDate").value = fmt(tomorrow);
+            document.getElementById("shortCheckInTime").value = `${String(today.getHours()).padStart(2, "0")}:${String(today.getMinutes()).padStart(2, "0")}`;
+
+            setInterval(tickCountdowns, 1000);
+
+            let touchStartY = 0;
+            window.addEventListener("touchstart", e => { touchStartY = e.touches[0].clientY; }, { passive: true });
+            window.addEventListener("touchend", e => {
+                if (window.scrollY === 0 && e.changedTouches[0].clientY - touchStartY > 110) manualRefresh();
+            }, { passive: true });
+
+            const savedCustomer = localStorage.getItem(STORAGE_KEYS.customer);
+            if (savedCustomer) {
+                try { enterApp(JSON.parse(savedCustomer)); } catch {}
+            }
+        });
+    </script>
+</body>
+</html>
